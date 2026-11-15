@@ -15,18 +15,26 @@ export default function DirectAccess() {
     setDownloading(true);
     setDownloadError(null);
     try {
-      const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
-      if (!res.ok) throw new Error('Could not fetch release info');
-      const data = await res.json();
-      const asset = data.assets?.find((a: { name: string }) =>
-        a.name.toLowerCase().endsWith('.exe') && a.name.toLowerCase().includes('setup')
-      );
-      if (!asset) throw new Error('Installer not found in latest release');
-      window.location.assign(asset.browser_download_url);
-    } catch (err: unknown) {
-      setDownloadError(err instanceof Error ? err.message : 'Download failed. Please try again.');
+      const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest?t=${Date.now()}`, {
+        headers: { Accept: 'application/vnd.github.v3+json' },
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const asset = data.assets?.find((a: { name: string }) =>
+          a.name.toLowerCase().endsWith('.exe') && a.name.toLowerCase().includes('setup')
+        );
+        if (asset?.browser_download_url) {
+          window.location.assign(asset.browser_download_url);
+          return;
+        }
+      }
+      // Fallback to serverless API route or direct releases page
+      window.location.assign('/api/download');
+    } catch {
+      window.location.assign('/api/download');
     } finally {
-      setDownloading(false);
+      setTimeout(() => setDownloading(false), 2000);
     }
   }
 
