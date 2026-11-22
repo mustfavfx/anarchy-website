@@ -1,29 +1,28 @@
-export default async function handler(req, res) {
+const releases = 'https://github.com/mustfavfx/Anarchy-ai-releases/releases';
+
+export default async function handler(_req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+
   try {
-    const ghRes = await fetch('https://api.github.com/repos/mustfavfx/Anarchy-ai-releases/releases/latest', {
-      headers: {
-        'User-Agent': 'Anarchy-Website-Downloader',
-        'Accept': 'application/vnd.github.v3+json',
-      },
+    const manifestResponse = await fetch(`${releases}/latest/download/latest.json`, {
       cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
     });
 
-    if (!ghRes.ok) {
-      return res.redirect(302, 'https://github.com/mustfavfx/Anarchy-ai-releases/releases/latest');
+    if (manifestResponse.ok) {
+      const manifest = await manifestResponse.json();
+      const installer = manifest?.platforms?.['windows-x86_64-nsis']?.url;
+      if (
+        typeof installer === 'string' &&
+        installer.startsWith(`${releases}/download/`) &&
+        installer.endsWith('-setup.exe')
+      ) {
+        return res.redirect(302, installer);
+      }
     }
-
-    const data = await ghRes.json();
-    const asset = data.assets?.find((a) =>
-      a.name && a.name.toLowerCase().endsWith('.exe') && a.name.toLowerCase().includes('setup')
-    );
-
-    if (asset && asset.browser_download_url) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
-      return res.redirect(302, asset.browser_download_url);
-    }
-
-    return res.redirect(302, 'https://github.com/mustfavfx/Anarchy-ai-releases/releases/latest');
-  } catch (error) {
-    return res.redirect(302, 'https://github.com/mustfavfx/Anarchy-ai-releases/releases/latest');
+  } catch {
+    // Keep the official release page available if the manifest cannot be fetched.
   }
+
+  return res.redirect(302, `${releases}/latest`);
 }

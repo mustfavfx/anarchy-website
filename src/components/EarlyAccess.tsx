@@ -1,42 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Download, X, Monitor, Cpu, HardDrive, MemoryStick, Loader2 } from 'lucide-react'
+import { Download, X, Monitor, Cpu, HardDrive, MemoryStick } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
-
-const GITHUB_REPO = 'mustfavfx/Anarchy-ai-releases';
 
 export default function DirectAccess() {
   const { t, lang } = useLanguage()
   const [showRequirements, setShowRequirements] = useState(false)
-  const [downloading, setDownloading] = useState(false)
-  const [downloadError, setDownloadError] = useState<string | null>(null)
-
-  const handleDownload = async () => {
-    setDownloading(true);
-    setDownloadError(null);
-    try {
-      const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest?t=${Date.now()}`, {
-        headers: { Accept: 'application/vnd.github.v3+json' },
-        cache: 'no-store',
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const asset = data.assets?.find((a: { name: string }) =>
-          a.name.toLowerCase().endsWith('.exe') && a.name.toLowerCase().includes('setup')
-        );
-        if (asset?.browser_download_url) {
-          window.location.assign(asset.browser_download_url);
-          return;
-        }
-      }
-      // Fallback to serverless API route or direct releases page
-      window.location.assign('/api/download');
-    } catch {
-      window.location.assign('/api/download');
-    } finally {
-      setTimeout(() => setDownloading(false), 2000);
-    }
-  }
 
   const systemRequirements = {
     os: 'Windows 10/11 (64-bit)',
@@ -86,20 +55,19 @@ export default function DirectAccess() {
 
             {/* CTA Button - Brutalist style */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <motion.button
-                onClick={handleDownload}
-                disabled={downloading}
-                whileHover={downloading ? {} : { scale: 1.02, x: 4 }}
-                whileTap={downloading ? {} : { scale: 0.98 }}
-                className="group relative bg-anarchy-red text-white px-8 py-4 font-bold text-base tracking-wider uppercase overflow-hidden disabled:opacity-70 disabled:cursor-not-allowed"
+              <motion.a
+                href="/api/download"
+                whileHover={{ scale: 1.02, x: 4 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative bg-anarchy-red text-white px-8 py-4 font-bold text-base tracking-wider uppercase overflow-hidden"
               >
                 {/* Shimmer effect */}
-                {!downloading && <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />}
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                 <span className="relative flex items-center gap-2">
-                  {downloading ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
-                  {downloading ? 'Fetching latest...' : t.download.downloadNow}
+                  <Download size={18} />
+                  {t.download.downloadNow}
                 </span>
-              </motion.button>
+              </motion.a>
 
               <motion.button
                 onClick={() => setShowRequirements(true)}
@@ -121,11 +89,6 @@ export default function DirectAccess() {
                 {t.download.windows}
               </span>
             </div>
-
-            {/* Download error */}
-            {downloadError && (
-              <p className="mt-4 text-sm text-red-400">{downloadError}</p>
-            )}
           </div>
         </motion.div>
       </div>

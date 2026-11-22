@@ -2,6 +2,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "devCommand": "npm run dev",
+  "redirects": [
+    { "source": "/Anarchy_AI_Setup.exe", "destination": "/api/download", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/auth-callback.html", "destination": "/auth-callback.html" },
