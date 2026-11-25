@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Coins, CreditCard, Check, 
-  Shield, Sparkles
+  Shield
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { SectionHeading } from './home/primitives';
 
 interface CreditPackage {
   id: string;
@@ -59,24 +60,9 @@ export const Pricing = () => {
       
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }} 
-          whileInView={{ opacity: 1, y: 0 }} 
-          viewport={{ once: true }} 
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-anarchy-red/10 border border-anarchy-red/20 text-anarchy-red text-sm mb-6">
-            <Sparkles size={16} />
-            {t.pricing.badge}
-          </span>
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-            {t.pricing.title}
-          </h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            {t.pricing.subtitle}
-          </p>
-        </motion.div>
+        <div className="mb-16">
+          <SectionHeading align="center" eyebrow={t.pricing.badge} title={t.pricing.title} body={t.pricing.subtitle} />
+        </div>
 
         {/* Tabs */}
         <div className="flex justify-center mb-12">

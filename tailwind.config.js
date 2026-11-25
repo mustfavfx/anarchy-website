@@ -17,6 +17,7 @@ export default {
         'inter': ['Inter', 'sans-serif'],
         'tajawal': ['Tajawal', 'sans-serif'],
         'arabic': ['IBM Plex Sans Arabic', 'Tajawal', 'sans-serif'],
+        'display': ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',

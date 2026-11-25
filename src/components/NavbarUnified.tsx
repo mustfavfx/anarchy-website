@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { Menu, X, ChevronRight, Download } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageToggle } from './LanguageToggle';
 
 const getNavLinks = (t: any) => [
+  { label: t.nav.features, href: '#features' },
   { label: t.nav.workflow, href: '#workflow' },
   { label: t.nav.pricing, href: '#pricing' },
   { label: t.nav.faq, href: '#faq' },
@@ -191,13 +192,11 @@ export function NavbarUnified() {
             
             <motion.button
               onClick={() => handleAnchor('#download')}
-              className="btn-brand group text-xs px-3 py-2"
-              whileHover={{ scale: 1.02 }}
+              className="inline-flex items-center gap-2 rounded-full bg-anarchy-red px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#ff3b3b]"
               whileTap={{ scale: 0.98 }}
             >
-              <Download size={14} className="group-hover:animate-bounce" />
+              <Download size={15} />
               {t.nav.download}
-              <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </motion.button>
           </div>
 
@@ -274,7 +273,7 @@ export function NavbarUnified() {
                   <LanguageToggle />
                   <button
                     onClick={() => handleAnchor('#download')}
-                    className="flex-1 btn-brand justify-center"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-anarchy-red px-4 py-3 text-sm font-semibold text-white"
                   >
                     <Download size={18} />
                     {t.nav.download}

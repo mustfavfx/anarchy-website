@@ -317,17 +317,6 @@ html, body {
    Red circle with glow effect
    ======================================== */
 
-/* Custom cursor for desktop */
-@media (pointer: fine) {
-  * {
-    cursor: none !important;
-  }
-  
-  body {
-    cursor: none !important;
-  }
-}
-
 /* Custom cursor element styles */
 .cursor-dot {
   width: 12px;

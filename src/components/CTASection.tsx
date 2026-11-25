@@ -63,11 +63,11 @@ export function CTASection() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-anarchy-red/10 border border-anarchy-red/20 text-anarchy-red text-xs font-medium tracking-wide mb-6">
+          <span className="mb-5 block text-[11px] font-medium uppercase tracking-[0.22em] text-gray-500">
             {t.contact.badge}
           </span>
 
-          <h2 id="contact-heading" className="text-headline text-white mb-5">
+          <h2 id="contact-heading" className="mb-5 text-[34px] leading-[1.05] sm:text-5xl font-semibold tracking-[-0.03em] text-white">
             {t.contact.title}
           </h2>
 

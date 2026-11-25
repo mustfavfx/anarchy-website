@@ -5,15 +5,13 @@ import './styles/open-design-enhancements.css';
 import './styles/identity-unified.css';
 import { NavbarUnified } from './components/NavbarUnified';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { Hero } from './components/Hero';
-import { DemoPreview } from './components/DemoPreview';
+import { HomeHero } from './components/home/HomeHero';
+import { ModelStrip } from './components/home/ModelStrip';
+import { MoodSwitcher } from './components/home/MoodSwitcher';
+import { FeatureBento } from './components/home/FeatureBento';
+import { HowItWorks } from './components/home/HowItWorks';
 import { BeforeAfter } from './components/BeforeAfter';
-import { ProductShowcase } from './components/ProductShowcase';
-import { WorkflowSection } from './components/WorkflowSection';
 import { Pricing } from './components/Pricing';
-import { Integrations } from './components/Integrations';
-import { Comparison } from './components/Comparison';
-import { TrustSection } from './components/TrustSection';
 import { FAQ as FaqSection } from './components/FAQ';
 import { CTASection } from './components/CTASection';
 import DirectAccess from './components/EarlyAccess';
@@ -22,51 +20,19 @@ import { PrivacyPolicy, TermsOfService, Disclaimer } from './components/LegalPag
 import { Documentation } from './components/Documentation';
 import { Changelog } from './components/Changelog';
 import { LanguageProvider } from './contexts/LanguageContext';
-import { ParticleNetwork } from './components/ParticleNetwork';
-import { GlitchScanEffect } from './components/GlitchScanEffect';
-import { TerminalNotifications } from './components/TerminalNotifications';
-import { SoundDesign } from './components/SoundDesign';
-import { ShaderEffects } from './components/WebGLShaders';
-import { CustomCursor } from './components/CustomCursor';
 import { PageTransition } from './components/PageTransition';
-
-const presets = [
-  'Photorealistic Render', 'Golden Hour', 'Rainy Day', 'Autumn Scene',
-  'Night Scene', 'Cozy Night + LEDs', 'Fog', 'Volumetric Rays',
-  'Winter / Snow', 'Construction State', 'Developer Finish', 'Match Mood',
-  'Photorealistic Render', 'Golden Hour', 'Rainy Day', 'Autumn Scene',
-  'Night Scene', 'Cozy Night + LEDs', 'Fog', 'Volumetric Rays',
-];
 
 function HomePage() {
   return (
     <main>
-      <Hero />
-
-      {/* Presets marquee strip */}
-      <div className="relative overflow-hidden py-5 border-t border-b border-white/[0.05]" aria-hidden="true">
-        <div className="flex gap-4 animate-marquee whitespace-nowrap">
-          {presets.map((preset, i) => (
-            <span
-              key={`${preset}-${i}`}
-              className="inline-flex items-center gap-2 text-xs text-gray-500 px-4 py-1.5 rounded-full border border-white/[0.05] bg-white/[0.02] flex-shrink-0"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-anarchy-red/50" />
-              {preset}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <DemoPreview />
+      <HomeHero />
+      <ModelStrip />
+      <MoodSwitcher />
       <BeforeAfter />
-      <ProductShowcase />
-      <WorkflowSection />
+      <FeatureBento />
+      <HowItWorks />
       <DirectAccess />
       <Pricing />
-      <Integrations />
-      <Comparison />
-      <TrustSection />
       <FaqSection />
       <CTASection />
     </main>
@@ -103,16 +69,6 @@ function App() {
     <ErrorBoundary>
       <LanguageProvider>
       <div className="min-h-screen bg-anarchy-dark overflow-x-hidden">
-        {/* Custom Cursor */}
-        <CustomCursor />
-        
-        {/* Background Effects */}
-        <ShaderEffects />
-        <ParticleNetwork />
-        <GlitchScanEffect />
-        <TerminalNotifications />
-        <SoundDesign />
-
         <NavbarUnified />
         {/* initial={false}: no page fade on first load, so the hero shows immediately */}
         <AnimatePresence mode="wait" initial={false}>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { SectionHeading } from './home/primitives';
 
 const getFaqs = (t: any) => [
   { q: t.faq.q1, a: t.faq.a1 },
@@ -23,23 +24,9 @@ export function FAQ() {
       <div className="absolute inset-0 bg-anarchy-dark" />
 
       <div className="max-w-3xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-14"
-        >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-anarchy-red/10 border border-anarchy-red/20 text-anarchy-red text-xs font-medium tracking-wide mb-5">
-            {t.faq.badge}
-          </span>
-          <h2 id="faq-heading" className="text-headline text-white mb-4">
-            {t.faq.title}
-          </h2>
-          <p className="text-gray-400 text-lg">
-            {t.faq.subtitle}
-          </p>
-        </motion.div>
+        <div className="mb-14">
+          <SectionHeading align="center" eyebrow={t.faq.badge} title={t.faq.title} body={t.faq.subtitle} />
+        </div>
 
         <ol className="space-y-3 list-none">
           {faqs.map((faq, i) => (

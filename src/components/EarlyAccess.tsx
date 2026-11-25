@@ -17,79 +17,64 @@ export default function DirectAccess() {
   }
 
   return (
-    <section id="download" className="py-24 px-6 relative overflow-hidden">
-      {/* Subtle background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-anarchy-dark to-black" />
+    <section id="download" className="relative overflow-hidden">
+      {/* Full-bleed render behind the download call */}
+      <img
+        src="/renders/villa-sunset.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+      />
+      <div className="absolute inset-0 bg-anarchy-dark/75" />
+      <div className="absolute inset-0 bg-gradient-to-b from-anarchy-dark via-transparent to-anarchy-dark" />
 
-      {/* Minimal geometric accents */}
-      <div className="absolute bottom-20 right-10 w-24 h-24 bg-anarchy-red/5 -rotate-12" />
-
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-32 text-center lg:py-44">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Brutalist frame */}
-          <div className="absolute -inset-4 border-2 border-anarchy-red/30 bg-anarchy-dark/80 backdrop-blur-sm" />
-          <div className="absolute -inset-8 border border-white/5" />
+          <h2 className="text-[40px] leading-[1.02] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] text-white">
+            {lang === 'ar' ? 'ابدأ أول رندر' : 'Start your first render'}
+            <br />
+            <span className={lang === 'ar' ? 'text-anarchy-red' : 'font-display italic font-normal tracking-[-0.01em] text-anarchy-red'}>
+              {lang === 'ar' ? 'اليوم.' : 'today.'}
+            </span>
+          </h2>
 
-          <div className="relative p-8 md:p-12 text-center">
-            {/* Main headline with brutalist typography */}
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">
-              <span className="block">{t.download.noWaits}.</span>
-              <span className="block text-anarchy-red">{t.download.noLimits}.</span>
-            </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
+            {t.download.description}
+          </p>
 
-            <p className="text-gray-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-              {t.download.description}
-            </p>
-
-            <p className="text-gray-300 text-sm mb-6 max-w-xl mx-auto leading-relaxed">
-              {lang === 'ar'
-                ? 'لمستخدمي الإصدارات السابقة: إذا لم يظهر إشعار التحديث، حمّل أحدث إصدار وثبّته يدوياً.'
-                : 'Existing users: if the update notification does not appear, download and install the latest version manually.'}
-            </p>
-
-            {/* CTA Button - Brutalist style */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <motion.a
-                href="/api/download"
-                whileHover={{ scale: 1.02, x: 4 }}
-                whileTap={{ scale: 0.98 }}
-                className="group relative bg-anarchy-red text-white px-8 py-4 font-bold text-base tracking-wider uppercase overflow-hidden"
-              >
-                {/* Shimmer effect */}
-                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                <span className="relative flex items-center gap-2">
-                  <Download size={18} />
-                  {t.download.downloadNow}
-                </span>
-              </motion.a>
-
-              <motion.button
-                onClick={() => setShowRequirements(true)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="border-2 border-white/20 text-white px-6 py-4 font-bold text-base tracking-wider uppercase hover:border-anarchy-red hover:text-anarchy-red transition-colors"
-              >
-                <span className="flex items-center gap-2">
-                  <Monitor size={18} />
-                  {t.download.systemRequirements}
-                </span>
-              </motion.button>
-            </div>
-
-            {/* Trust indicator */}
-            <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-gray-500">
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                {t.download.windows}
-              </span>
-            </div>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="/api/download"
+              className="inline-flex items-center gap-2.5 rounded-full bg-anarchy-red px-7 py-4 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(230,48,48,0.8)] transition hover:bg-[#ff3b3b]"
+            >
+              <Download size={18} />
+              {t.download.downloadNow}
+            </a>
+            <button
+              onClick={() => setShowRequirements(true)}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-6 py-4 text-sm font-medium text-white backdrop-blur transition hover:bg-white/10"
+            >
+              <Monitor size={17} />
+              {t.download.systemRequirements}
+            </button>
           </div>
+
+          <p className="mt-8 text-sm text-gray-400">
+            <span className="me-2 inline-block h-2 w-2 rounded-full bg-green-500 align-middle" />
+            {t.download.windows}
+          </p>
+          <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-gray-500">
+            {lang === 'ar'
+              ? 'لمستخدمي الإصدارات السابقة: إذا لم يظهر إشعار التحديث، حمّل أحدث إصدار وثبّته يدوياً.'
+              : 'Existing users: if the update notification does not appear, download and install the latest version manually.'}
+          </p>
+
         </motion.div>
       </div>
 

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Sun, Palette, Sparkles, Maximize2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { SectionHeading } from './home/primitives';
 
 const getTags = (t: any) => [
   { icon: Sun, label: t.beforeAfter.lightingMatch },
@@ -49,23 +50,9 @@ export function BeforeAfter() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <span className="text-anarchy-red text-sm font-medium uppercase tracking-widest mb-3 block">
-            {t.beforeAfter.badge}
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            {t.beforeAfter.title}
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            {t.beforeAfter.description}
-          </p>
-        </motion.div>
+        <div className="mb-12">
+          <SectionHeading align="center" eyebrow={t.beforeAfter.badge} title={t.beforeAfter.title} body={t.beforeAfter.description} />
+        </div>
 
         {/* Before/After Comparison */}
         <motion.div
