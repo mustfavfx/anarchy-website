@@ -286,31 +286,15 @@ export function SoundDesign() {
     <motion.button
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="fixed bottom-6 right-6 z-50 p-3 bg-black/80 backdrop-blur-xl border border-white/10 rounded-lg hover:border-anarchy-red/30 transition-colors"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 p-2.5 bg-black/70 backdrop-blur-xl border border-white/10 rounded-full opacity-60 hover:opacity-100 hover:border-anarchy-red/30 transition-all"
       onClick={toggleMute}
+      aria-label={isMuted ? 'Enable sound' : 'Mute sound'}
+      title={isMuted ? 'Enable sound' : 'Mute sound'}
     >
-      <div className="flex items-center gap-2">
-        {isMuted ? (
-          <>
-            <VolumeX size={18} className="text-gray-500" />
-            <span className="text-xs font-mono text-gray-500">SOUND_OFF</span>
-          </>
-        ) : (
-          <>
-            <Volume2 size={18} className="text-anarchy-red" />
-            <span className="text-xs font-mono text-anarchy-red">SOUND_ON</span>
-          </>
-        )}
-      </div>
-      
-      {!hasInteracted && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="absolute -top-8 right-0 text-[10px] text-gray-500 font-mono whitespace-nowrap"
-        >
-          Click to enable sound
-        </motion.div>
+      {isMuted ? (
+        <VolumeX size={16} className="text-gray-400" />
+      ) : (
+        <Volume2 size={16} className="text-anarchy-red" />
       )}
     </motion.button>
   );

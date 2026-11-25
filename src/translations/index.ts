@@ -61,7 +61,7 @@ export const translations = {
     demo: {
       badge: 'Product Walkthrough',
       title: 'See the Workflow in Action',
-      description: 'A 60-second overview of how architects use Anarchy AI to transform design screenshots into client-ready renders',
+      description: 'A quick tour of how architects use Anarchy AI to transform design screenshots into client-ready renders',
       step1: { title: 'Import', body: 'Upload architectural screenshot or CAD render' },
       step2: { title: 'Connect', body: 'Link AI engine nodes to your source image' },
       step3: { title: 'Generate', body: 'Batch render multiple directions in parallel' },
@@ -328,7 +328,7 @@ export const translations = {
     demo: {
       badge: 'جولة المنتج',
       title: 'شاهد سير العمل في العمل',
-      description: 'نظرة عامة لمدة 60 ثانية حول كيفية استخدام المهندسين المعماريين Anarchy AI لتحويل لقطات الشاشة إلى تصييرات جاهزة للعميل',
+      description: 'جولة سريعة توضح كيف يستخدم المهندسون المعماريون Anarchy AI لتحويل لقطات الشاشة إلى تصييرات جاهزة للعميل',
       step1: { title: 'استيراد', body: 'ارفع لقطة شاشة معمارية أو تصيير CAD' },
       step2: { title: 'توصيل', body: 'اربط عقد محرك الذكاء الاصطناعي بصورتك المصدرية' },
       step3: { title: 'توليد', body: 'صيّر دفعات متعددة في اتجاهات متوازية' },

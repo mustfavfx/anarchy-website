@@ -114,7 +114,8 @@ function App() {
         <SoundDesign />
 
         <NavbarUnified />
-        <AnimatePresence mode="wait">
+        {/* initial={false}: no page fade on first load, so the hero shows immediately */}
+        <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={
               <PageTransition>

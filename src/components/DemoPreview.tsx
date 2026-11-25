@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Upload, GitBranch, Layers, Save, Play } from 'lucide-react';
+import { Upload, GitBranch, Layers, Save } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -8,25 +8,25 @@ const getSteps = (t: any) => [
     icon: Upload,
     title: t.demo.step1.title,
     description: t.demo.step1.body,
-    image: 'https://placehold.co/600x400/1a1a1e/E63030?text=Import+Step',
+    image: '/screenshots/plugins.png',
   },
   {
     icon: GitBranch,
     title: t.demo.step2.title,
     description: t.demo.step2.body,
-    image: 'https://placehold.co/600x400/1a1a1e/E63030?text=Connect+Step',
+    image: '/screenshots/builder-node.png',
   },
   {
     icon: Layers,
     title: t.demo.step3.title,
     description: t.demo.step3.body,
-    image: 'https://placehold.co/600x400/1a1a1e/E63030?text=Generate+Step',
+    image: '/screenshots/history.png',
   },
   {
     icon: Save,
     title: t.demo.step4.title,
     description: t.demo.step4.body,
-    image: 'https://placehold.co/600x400/1a1a1e/E63030?text=Export+Step',
+    image: '/screenshots/library.png',
   },
 ];
 
@@ -34,7 +34,6 @@ export function DemoPreview() {
   const { t } = useLanguage();
   const steps = getSteps(t);
   const [activeStep, setActiveStep] = useState(0);
-  const [showVideoPlaceholder, setShowVideoPlaceholder] = useState(false);
 
   return (
     <section id="demo" className="relative py-24 px-6">
@@ -77,22 +76,6 @@ export function DemoPreview() {
           className="relative mb-16"
         >
           <div className="relative glass rounded-2xl overflow-hidden ring-1 ring-white/[0.08]">
-            {showVideoPlaceholder ? (
-              <div className="aspect-video bg-anarchy-dark flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-anarchy-red/20 flex items-center justify-center mx-auto mb-4">
-                    <Play size={24} className="text-anarchy-red ml-1" />
-                  </div>
-                  <p className="text-gray-400 text-sm">Video coming soon</p>
-                  <button
-                    onClick={() => setShowVideoPlaceholder(false)}
-                    className="text-anarchy-red text-xs mt-2 hover:underline"
-                  >
-                    Back to workflow preview
-                  </button>
-                </div>
-              </div>
-            ) : (
               <div className="aspect-video bg-anarchy-dark relative overflow-hidden">
                 {/* Windows Frame Header */}
                 <div className="h-8 bg-[#1e1e1e] border-b border-white/10 flex items-center px-3 gap-2">
@@ -108,17 +91,21 @@ export function DemoPreview() {
                 </div>
                 
                 {/* Active Step Screenshot */}
-                <div className="absolute inset-8 top-8">
-                  <img
+                <div className="absolute inset-x-0 bottom-0 top-8">
+                  <motion.img
+                    key={steps[activeStep].image}
                     src={steps[activeStep].image}
                     alt={steps[activeStep].title}
-                    className="w-full h-full object-cover object-top opacity-90 transition-all duration-500 rounded-b-lg"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.4 }}
+                    className="w-full h-full object-cover object-top"
                     loading="lazy"
                   />
                 </div>
                 
                 {/* Overlay with step info */}
-                <div className="absolute inset-x-8 bottom-8 bg-gradient-to-t from-anarchy-dark via-anarchy-dark/80 to-transparent pt-20 pb-6 px-6 rounded-b-lg">
+                <div className="hidden md:block absolute inset-x-0 bottom-0 bg-gradient-to-t from-anarchy-dark via-anarchy-dark/80 to-transparent pt-20 pb-6 px-6">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-10 h-10 rounded-lg bg-anarchy-red/20 flex items-center justify-center">
                       {(() => {
@@ -136,16 +123,7 @@ export function DemoPreview() {
                   <p className="text-gray-400 text-sm">{steps[activeStep].description}</p>
                 </div>
 
-                {/* Play button for video */}
-                <button
-                  onClick={() => setShowVideoPlaceholder(true)}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-anarchy-red/90 hover:bg-anarchy-red flex items-center justify-center transition-all hover:scale-110 group"
-                  aria-label="Play video walkthrough"
-                >
-                  <Play size={24} className="text-white ml-1 group-hover:scale-110 transition-transform" />
-                </button>
               </div>
-            )}
           </div>
 
           {/* Glow effect */}

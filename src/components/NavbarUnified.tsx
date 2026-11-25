@@ -33,29 +33,39 @@ export function NavbarUnified() {
     ['rgba(230, 48, 48, 0.2)', 'rgba(230, 48, 48, 0.3)']
   );
 
+  // Scroll-spy: highlight the nav link whose section spans a line just below
+  // the navbar. A threshold-based IntersectionObserver never fired for tall
+  // sections (e.g. pricing), and never cleared, so "Workflow" stayed lit.
   useEffect(() => {
-    const observerCallback: IntersectionObserverCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
+    if (!isHome) {
+      setActiveSection('');
+      return;
+    }
+    const ids = navLinks.map((link) => link.href.slice(1));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = 120;
+      let current = '';
+      for (const id of ids) {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        if (rect && rect.top <= line && rect.bottom > line) current = id;
+      }
+      setActiveSection(current);
     };
-    
-    const observer = new IntersectionObserver(observerCallback, {
-      threshold: 0.3,
-      rootMargin: '-100px 0px -50% 0px',
-    });
-    
-    navLinks.forEach((link) => {
-      const element = document.querySelector(link.href);
-      if (element) observer.observe(element);
-    });
-    
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isHome]);
 
   useEffect(() => {
     setMenuOpen(false);

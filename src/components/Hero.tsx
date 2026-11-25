@@ -581,13 +581,13 @@ export function Hero() {
           28% { clip: rect(0,9999px,0,0); }
         }
 
-        .anarchy-badge-anim  { animation: fade-up 0.8s 0.2s cubic-bezier(0.23,1,0.32,1) both; }
-        .anarchy-sub-anim    { animation: fade-up 0.8s 0.9s cubic-bezier(0.23,1,0.32,1) both; }
-        .anarchy-eng-anim    { animation: fade-up 0.8s 0.85s cubic-bezier(0.23,1,0.32,1) both; }
-        .anarchy-cta-anim    { animation: fade-up 0.8s 1.1s cubic-bezier(0.23,1,0.32,1) both; }
-        .anarchy-stats-anim  { animation: fade-up 0.8s 1.3s cubic-bezier(0.23,1,0.32,1) both; }
-        .anarchy-scroll-anim { animation: fade-up 1s 1.8s both; }
-        .anarchy-ss-anim     { animation: fade-up 1s 1.5s cubic-bezier(0.23,1,0.32,1) both; }
+        .anarchy-badge-anim  { animation: fade-up 0.6s 0s cubic-bezier(0.23,1,0.32,1) both; }
+        .anarchy-sub-anim    { animation: fade-up 0.6s 0.45s cubic-bezier(0.23,1,0.32,1) both; }
+        .anarchy-eng-anim    { animation: fade-up 0.6s 0.5s cubic-bezier(0.23,1,0.32,1) both; }
+        .anarchy-cta-anim    { animation: fade-up 0.6s 0.55s cubic-bezier(0.23,1,0.32,1) both; }
+        .anarchy-stats-anim  { animation: fade-up 0.6s 0.65s cubic-bezier(0.23,1,0.32,1) both; }
+        .anarchy-scroll-anim { animation: fade-up 0.8s 1s both; }
+        .anarchy-ss-anim     { animation: fade-up 0.8s 0.7s cubic-bezier(0.23,1,0.32,1) both; }
 
         @keyframes fade-up {
           from { opacity:0; transform: translateY(20px); }
@@ -657,7 +657,7 @@ export function Hero() {
         }
 
         .anarchy-prompts-anim {
-          animation: fade-in-up 0.8s cubic-bezier(0.23, 1, 0.32, 1) 1.2s both;
+          animation: fade-in-up 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.4s both;
         }
         @keyframes fade-in-up {
           0% { opacity: 0; transform: translateY(20px); }
@@ -692,7 +692,7 @@ export function Hero() {
               }}
             >
               {lang === 'ar' ? (
-                <span className="anarchy-letter" style={{ animationDelay: '0.3s' }}>
+                <span className="anarchy-letter" style={{ animationDelay: '0.05s' }}>
                   {t.hero.title1}
                 </span>
               ) : (
@@ -701,7 +701,7 @@ export function Hero() {
                     key={i}
                     className="anarchy-letter"
                     style={{
-                      animationDelay: (0.3 + i * 0.04) + 's',
+                      animationDelay: (0.05 + i * 0.03) + 's',
                       ['--r' as string]: (Math.random() * 20 - 10) + 'deg',
                     }}
                   >{ch === ' ' ? '\u00A0' : ch}</span>
@@ -725,7 +725,7 @@ export function Hero() {
               }}
             >
               {lang === 'ar' ? (
-                <span className="anarchy-letter" style={{ animationDelay: '0.45s' }}>
+                <span className="anarchy-letter" style={{ animationDelay: '0.15s' }}>
                   {t.hero.title2}
                 </span>
               ) : (
@@ -734,7 +734,7 @@ export function Hero() {
                     key={i}
                     className="anarchy-letter"
                     style={{
-                      animationDelay: (0.45 + i * 0.035) + 's',
+                      animationDelay: (0.15 + i * 0.025) + 's',
                       ['--r' as string]: (Math.random() * 20 - 10) + 'deg',
                     }}
                   >{ch}</span>
@@ -753,7 +753,7 @@ export function Hero() {
               }}
             >
               {lang === 'ar' ? (
-                <span className="anarchy-letter" style={{ animationDelay: '0.6s' }}>
+                <span className="anarchy-letter" style={{ animationDelay: '0.25s' }}>
                   {t.hero.title3}
                 </span>
               ) : (
@@ -762,7 +762,7 @@ export function Hero() {
                     key={i}
                     className="anarchy-letter"
                     style={{
-                      animationDelay: (0.6 + i * 0.03) + 's',
+                      animationDelay: (0.25 + i * 0.02) + 's',
                       ['--r' as string]: (Math.random() * 20 - 10) + 'deg',
                     }}
                   >{ch === ' ' ? '\u00A0' : ch}</span>
@@ -855,10 +855,6 @@ export function Hero() {
               {t.hero.watchWorkflow} ↗
             </button>
           </div>
-
-          <p className="text-xs text-gray-500 mt-4" style={{ fontSize: 11, color: 'rgba(255,255,255,0.25)', marginTop: 14, letterSpacing: '1px' }}>
-            {t.footer.builtWith}
-          </p>
 
           {/* Stats */}
           <div
