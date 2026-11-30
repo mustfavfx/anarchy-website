@@ -1,43 +1,18 @@
 import { useEffect } from 'react';
-import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import './styles/open-design-enhancements.css';
 import './styles/identity-unified.css';
-import { NavbarUnified } from './components/NavbarUnified';
+import './site/site.css';
+import { Nav } from './site/Nav';
+import { HomePage } from './site/HomePage';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { HomeHero } from './components/home/HomeHero';
-import { ModelStrip } from './components/home/ModelStrip';
-import { MoodSwitcher } from './components/home/MoodSwitcher';
-import { FeatureBento } from './components/home/FeatureBento';
-import { HowItWorks } from './components/home/HowItWorks';
-import { BeforeAfter } from './components/BeforeAfter';
-import { Pricing } from './components/Pricing';
-import { FAQ as FaqSection } from './components/FAQ';
-import { CTASection } from './components/CTASection';
-import DirectAccess from './components/EarlyAccess';
-import { FooterEnhanced } from './components/FooterEnhanced';
-import { PrivacyPolicy, TermsOfService, Disclaimer } from './components/LegalPages';
+import { Footer, StickyCta } from './site/Footer';
+import { PrivacyPage, TermsPage, DisclaimerPage } from './site/Legal';
 import { Documentation } from './components/Documentation';
 import { Changelog } from './components/Changelog';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { PageTransition } from './components/PageTransition';
-
-function HomePage() {
-  return (
-    <main>
-      <HomeHero />
-      <ModelStrip />
-      <MoodSwitcher />
-      <BeforeAfter />
-      <FeatureBento />
-      <HowItWorks />
-      <DirectAccess />
-      <Pricing />
-      <FaqSection />
-      <CTASection />
-    </main>
-  );
-}
 
 // Register service worker for PWA
 function useServiceWorker() {
@@ -55,12 +30,6 @@ function useServiceWorker() {
   }, []);
 }
 
-// Wrapper component to provide navigate function to legal pages
-function LegalPageWrapper({ Component }: { Component: React.ComponentType<{ onBack: () => void }> }) {
-  const navigate = useNavigate();
-  return <Component onBack={() => navigate(-1)} />;
-}
-
 function App() {
   useServiceWorker();
   const location = useLocation();
@@ -68,8 +37,8 @@ function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-      <div className="min-h-screen bg-anarchy-dark overflow-x-hidden">
-        <NavbarUnified />
+      <div className="min-h-screen bg-anarchy-dark overflow-x-clip">
+        <Nav />
         {/* initial={false}: no page fade on first load, so the hero shows immediately */}
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
@@ -90,22 +59,23 @@ function App() {
             } />
             <Route path="/privacy" element={
               <PageTransition>
-                <LegalPageWrapper Component={PrivacyPolicy} />
+                <PrivacyPage />
               </PageTransition>
             } />
             <Route path="/terms" element={
               <PageTransition>
-                <LegalPageWrapper Component={TermsOfService} />
+                <TermsPage />
               </PageTransition>
             } />
             <Route path="/disclaimer" element={
               <PageTransition>
-                <LegalPageWrapper Component={Disclaimer} />
+                <DisclaimerPage />
               </PageTransition>
             } />
           </Routes>
         </AnimatePresence>
-        <FooterEnhanced />
+        <Footer />
+        <StickyCta />
       </div>
       </LanguageProvider>
     </ErrorBoundary>
