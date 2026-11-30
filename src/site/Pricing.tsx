@@ -42,6 +42,8 @@ const copy = {
     customTitle: 'Pick any amount from $5',
     customLabel: 'You get',
     noHidden: 'No hidden fees',
+    trialTitle: 'free credits to start',
+    trialBody: 'Every new account gets 20 credits to try the app, valid for 7 days. They work with every image engine and three of the video engines.',
   },
   ar: {
     title: 'الكريدت',
@@ -60,8 +62,109 @@ const copy = {
     customTitle: 'اختر أي مبلغ يبدأ من $5',
     customLabel: 'تحصل على',
     noHidden: 'بدون رسوم مخفية',
+    trialTitle: 'كريدت مجاني للبداية',
+    trialBody: 'كل حساب جديد ياخذ 20 كريدت حتى يجرب البرنامج، صالحة لمدة 7 أيام. تشتغل على كل محركات الصور وثلاث من محركات الفيديو.',
   },
 };
+
+/** Same rule as the app's business checkout: personal total × 230/215, from $20, 100 MB of storage per dollar. */
+export function businessFor(usd: number) {
+  return { total: Math.floor((creditsFor(usd).total * 230) / 215), storageGb: usd / 10 };
+}
+
+const bizCopy = {
+  en: {
+    tag: 'Business',
+    title: 'For studios\nand offices.',
+    body: 'One company wallet for the whole team. Buy credits once, then share them with the people who render.',
+    features: [
+      'A company wallet, topped up by card',
+      'Invite your team by email',
+      'Give each member a budget: a fixed amount, an equal split, a weighted share or a target balance. Unused credit goes back to the wallet.',
+      'Company projects and storage, with usage per member',
+    ],
+    from: 'From $20 · more credits per dollar',
+    rows: 'Company top-up',
+    storage: 'storage',
+    note: 'Storage is included with each top-up and lasts 12 months. Set it up from the Business page in the app.',
+    cta: 'Download & set up',
+  },
+  ar: {
+    tag: 'الأعمال',
+    title: 'للمكاتب\nوالشركات.',
+    body: 'محفظة وحدة للشركة لكل الفريق. تشتري الكريدت مرة وحدة، وتوزعه على اللي يشتغلون رندر.',
+    features: [
+      'محفظة للشركة، تنشحن بالبطاقة',
+      'ادعُ فريقك بالإيميل',
+      'حدد ميزانية لكل عضو: مبلغ ثابت، أو تقسيم بالتساوي، أو حصة حسب الوزن، أو رصيد مستهدف. الكريدت اللي ما ينصرف يرجع للمحفظة.',
+      'مشاريع الشركة ومساحة التخزين، مع استهلاك كل عضو',
+    ],
+    from: 'يبدأ من $20 · كريدت أكثر لكل دولار',
+    rows: 'شحن الشركة',
+    storage: 'تخزين',
+    note: 'التخزين يجي ويا كل شحنة ويبقى 12 شهر. تفعّله من صفحة Business داخل البرنامج.',
+    cta: 'حمّل وفعّل',
+  },
+};
+
+function BusinessPlan() {
+  const c = useCopy(bizCopy);
+  const isAr = c === bizCopy.ar;
+  return (
+    <Reveal className="mt-14">
+      <div id="business" className="grid scroll-mt-20 gap-10 bg-[#0b0b0c] p-7 text-white md:grid-cols-2 md:gap-12 md:p-12">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#e63030]">{c.tag}</p>
+          <h3 className="mt-3 whitespace-pre-line text-[36px] font-bold leading-[0.95] tracking-[-0.04em] md:text-[52px]">{c.title}</h3>
+          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/60">{c.body}</p>
+          <ul className="mt-8 space-y-4 text-[14.5px] leading-relaxed text-white/85">
+            {c.features.map((f) => (
+              <li key={f} className="flex gap-3">
+                <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-[#e63030] text-white">
+                  <Check size={11} strokeWidth={3} />
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col justify-between gap-8 border-t border-white/10 pt-8 md:border-s md:border-t-0 md:ps-12 md:pt-0">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-white/45">{c.from}</p>
+            <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
+              {[20, 50, 100].map((usd) => {
+                const b = businessFor(usd);
+                return (
+                  <div key={usd} className="flex items-baseline justify-between gap-4 py-4">
+                    <span className="text-[30px] font-bold leading-none tracking-[-0.04em]" dir="ltr">
+                      ${usd}
+                    </span>
+                    <span className="text-end">
+                      <span className="block text-[17px] font-bold">
+                        <span dir="ltr">{b.total.toLocaleString()}</span> {isAr ? 'كريدت' : 'credits'}
+                      </span>
+                      <span className="block text-[13px] text-white/50">
+                        <span dir="ltr">{b.storageGb} GB</span> {c.storage}
+                      </span>
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-5 text-[13px] leading-relaxed text-white/50">{c.note}</p>
+          </div>
+          <a
+            href={LINKS.download}
+            className="roll-host nudge flex h-12 items-center justify-between bg-[#e63030] px-5 text-[12px] font-bold uppercase tracking-[0.06em] transition-colors hover:bg-white hover:text-[#0b0b0c]"
+          >
+            <Roll>{c.cta}</Roll>
+            <ArrowRight size={16} />
+          </a>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
 
 function CustomAmount() {
   const c = useCopy(copy);
@@ -117,6 +220,12 @@ export function Pricing() {
           <div>
             <Eyebrow en="Pricing" ar="الأسعار" />
             <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-black/60">{c.body}</p>
+            <div className="mt-6 max-w-xs border-s-2 border-[#e63030] ps-4">
+              <p className="text-[15px] font-bold tracking-[-0.01em]">
+                <span className="text-[28px] leading-none tracking-[-0.03em] text-[#e63030]" dir="ltr">20</span> {c.trialTitle}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-black/55">{c.trialBody}</p>
+            </div>
           </div>
           <div className="flex flex-col justify-between gap-8 md:col-span-3 md:flex-row md:items-end md:ps-8">
             <SplitTitle text={c.title} className="text-[64px] font-bold leading-[0.9] tracking-[-0.06em] md:text-[120px]" />
@@ -228,6 +337,7 @@ export function Pricing() {
             <span>{c.note}</span>
             <span className="text-black">{c.noHidden}</span>
           </div>
+          <BusinessPlan />
         </div>
       </div>
     </section>
