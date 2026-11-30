@@ -131,10 +131,10 @@ export function Hero() {
             className="mt-10 grid gap-8 md:grid-cols-4 md:items-end"
           >
             <div className="order-3 flex items-center gap-4 md:order-1">
-              <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="roll-host text-[11px] font-bold uppercase tracking-[0.06em] text-white/80 hover:text-white">
+              <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="roll-host flex min-h-[40px] items-center text-[11px] font-bold uppercase tracking-[0.06em] text-white/80 hover:text-white">
                 <Roll>Instagram</Roll>
               </a>
-              <a href={LINKS.telegram} target="_blank" rel="noreferrer" className="roll-host text-[11px] font-bold uppercase tracking-[0.06em] text-white/80 hover:text-white">
+              <a href={LINKS.telegram} target="_blank" rel="noreferrer" className="roll-host flex min-h-[40px] items-center text-[11px] font-bold uppercase tracking-[0.06em] text-white/80 hover:text-white">
                 <Roll>Telegram</Roll>
               </a>
               <span className="ms-2 text-[11px] font-bold uppercase leading-tight tracking-[0.06em]">

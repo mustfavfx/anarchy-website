@@ -128,7 +128,7 @@ function LegalPage({ kind }: { readonly kind: Kind }) {
             <ol className="sticky top-24 space-y-1.5">
               {doc.blocks.map((b) => (
                 <li key={b.num}>
-                  <a href={`#${anchor(b.num)}`} className="roll-host flex gap-3 text-[13px] font-semibold text-black/55 hover:text-black">
+                  <a href={`#${anchor(b.num)}`} className="roll-host flex min-h-[28px] items-center gap-3 text-[13px] font-semibold text-black/55 hover:text-black">
                     <span className="w-9 flex-none text-[11px] font-bold text-black/35" dir="ltr">
                       {b.num}
                     </span>
@@ -164,7 +164,7 @@ function LegalPage({ kind }: { readonly kind: Kind }) {
                   href={c.href}
                   target={c.href.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
-                  className="roll-host flex items-center gap-1 text-[13px] font-bold"
+                  className="roll-host flex min-h-[40px] items-center gap-1 text-[13px] font-bold"
                   dir="ltr"
                 >
                   <Roll>{c.label}</Roll>

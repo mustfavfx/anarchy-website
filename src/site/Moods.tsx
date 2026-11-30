@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { Eyebrow, Guides, Reveal, SplitTitle, useCopy } from './ui';
+import { Eyebrow, Guides, Reveal, SplitTitle, useCopy, useIsDesktop } from './ui';
 
 type Mood = {
   src: string;
@@ -66,7 +66,8 @@ function MoodCard({ mood, index, total }: { readonly mood: Mood; readonly index:
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, index === total - 1 ? 1 : 0.9]);
   const dim = useTransform(scrollYProgress, [0, 1], [0, index === total - 1 ? 0 : 0.6]);
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+  const desktop = useIsDesktop();
+  const imgY = useTransform(scrollYProgress, [0, 1], desktop ? ['0%', '8%'] : ['0%', '0%']);
 
   return (
     <div ref={ref} className="h-[92vh] md:h-[100vh]">

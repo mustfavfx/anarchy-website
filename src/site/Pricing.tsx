@@ -207,7 +207,7 @@ export function Pricing() {
                       ${usd.toLocaleString()} → {creditsFor(usd).total.toLocaleString()} {isAr ? 'كريدت' : 'credits'}
                     </span>
                   ))}
-                  <button onClick={() => setTab('custom')} className="roll-host font-semibold text-[#e63030]">
+                  <button onClick={() => setTab('custom')} className="roll-host min-h-[40px] font-semibold text-[#e63030]">
                     <Roll>{isAr ? 'أو أي مبلغ من $5' : 'or any amount from $5'}</Roll>
                   </button>
                 </div>

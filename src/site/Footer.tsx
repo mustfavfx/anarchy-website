@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Guides, LINKS, Roll, useCopy, useGoToSection } from './ui';
@@ -61,7 +61,7 @@ const copy = {
 };
 
 const colTitle = 'mb-5 text-[11px] font-bold uppercase tracking-[0.06em] text-white/40';
-const linkCls = 'roll-host block py-1 text-[13px] font-bold uppercase tracking-[0.04em] text-white/85 hover:text-white';
+const linkCls = 'roll-host flex min-h-[40px] min-w-[44px] items-center text-[13px] font-bold uppercase tracking-[0.04em] text-white/85 hover:text-white';
 
 export function Footer() {
   const c = useCopy(copy);
@@ -134,9 +134,9 @@ export function Footer() {
               <Roll>{c.disclaimer}</Roll>
             </Link>
           </div>
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <p className={colTitle}>{c.contact}</p>
-            <a href={`mailto:${LINKS.email}`} className="block py-1 text-[15px] font-semibold text-white hover:text-[#e63030]" dir="ltr">
+            <a href={`mailto:${LINKS.email}`} className="flex min-h-[40px] items-center text-[15px] font-semibold text-white hover:text-[#e63030]" dir="ltr">
               {LINKS.email}
             </a>
             <a href={LINKS.instagram} target="_blank" rel="noreferrer" className={`${linkCls} mt-3 flex items-center gap-1`}>
@@ -178,16 +178,37 @@ export function Footer() {
 export function StickyCta() {
   const { lang } = useLanguage();
   const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [300, 500], [0, 1]);
-  const pointerEvents = useTransform(scrollY, (v) => (v > 400 ? 'auto' : 'none'));
+  const [footerInView, setFooterInView] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => scrollY.on('change', (v) => setScrolled(v > 400)), [scrollY]);
+
+  // The footer has its own large download button; step aside while it is on screen.
+  useEffect(() => {
+    const footer = document.querySelector('footer.site-footer');
+    if (!footer) return;
+    const io = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting), { threshold: 0 });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
+  const shown = scrolled && !footerInView;
   return (
     <motion.a
       href={LINKS.download}
-      style={{ opacity, pointerEvents }}
-      className="site-nav roll-host fixed bottom-5 end-5 z-40 flex h-11 items-center gap-2 bg-[#0b0b0c] px-5 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] transition-colors hover:bg-[#e63030]"
+      initial={false}
+      animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 16 }}
+      transition={{ duration: 0.35 }}
+      style={{ pointerEvents: shown ? 'auto' : 'none' }}
+      aria-hidden={!shown}
+      tabIndex={shown ? 0 : -1}
+      className="site-nav roll-host fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-40 flex h-11 items-center gap-2 bg-[#0b0b0c] px-3.5 md:bottom-5 md:px-5 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] transition-colors hover:bg-[#e63030] md:end-5"
     >
-      <Roll>{lang === 'ar' ? 'حمّل Anarchy' : 'Get Anarchy'}</Roll>
-      <span className="text-white/45">{lang === 'ar' ? 'من' : 'from'}</span>
+      <Download size={16} className="md:hidden" />
+      <span className="sr-only md:not-sr-only">
+        <Roll>{lang === 'ar' ? 'حمّل Anarchy' : 'Get Anarchy'}</Roll>
+      </span>
+      <span className="hidden text-white/45 md:inline">{lang === 'ar' ? 'من' : 'from'}</span>
       <span dir="ltr">$5</span>
     </motion.a>
   );

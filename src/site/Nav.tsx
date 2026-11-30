@@ -66,7 +66,7 @@ export function Nav() {
     <>
       <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-black/[0.07] bg-white/95 backdrop-blur-md">
         <div className="frame flex h-14 items-center justify-between gap-6">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="Anarchy AI home">
+          <Link to="/" className="flex h-11 items-center gap-2.5" aria-label="Anarchy AI home">
             <img src="/logo.png" alt="" className="h-7 w-7 rounded-md" />
             <span className="font-dm text-[19px] font-bold tracking-[-0.04em] text-[#0b0b0c]" dir="ltr">
               anarchy<sup className="ms-0.5 text-[9px] font-semibold">®</sup>
@@ -105,7 +105,7 @@ export function Nav() {
             </a>
             <button
               onClick={() => setOpen(true)}
-              className="flex h-9 w-9 flex-col items-end justify-center gap-[5px] lg:hidden"
+              className="-me-2 flex h-11 w-11 flex-col items-end justify-center gap-[5px] pe-2 lg:hidden"
               aria-label={c.menu}
               aria-expanded={open}
             >
@@ -129,7 +129,7 @@ export function Nav() {
               <span className="font-dm text-[19px] font-bold tracking-[-0.04em]" dir="ltr">
                 anarchy®
               </span>
-              <button onClick={() => setOpen(false)} className="text-[12px] font-bold uppercase tracking-[0.06em]">
+              <button onClick={() => setOpen(false)} className="-me-3 flex h-11 items-center px-3 text-[12px] font-bold uppercase tracking-[0.06em]">
                 {c.close}
               </button>
             </div>
@@ -172,10 +172,10 @@ export function Nav() {
                   </a>
                 </div>
                 <div className="flex gap-5 text-[12px] font-bold uppercase tracking-[0.06em] text-white/60">
-                  <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-1">
+                  <a href={LINKS.instagram} target="_blank" rel="noreferrer" className="flex min-h-[44px] items-center gap-1">
                     Instagram <ArrowUpRight size={13} />
                   </a>
-                  <a href={LINKS.telegram} target="_blank" rel="noreferrer" className="flex items-center gap-1">
+                  <a href={LINKS.telegram} target="_blank" rel="noreferrer" className="flex min-h-[44px] items-center gap-1">
                     Telegram <ArrowUpRight size={13} />
                   </a>
                 </div>
