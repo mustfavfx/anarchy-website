@@ -9,8 +9,8 @@ const copy = {
     body: 'Short answers to what architects ask before they install.',
     items: [
       { q: 'Is the app free?', a: 'Downloading and using the app is free. You pay only for what you generate, with credits: 10 credits per dollar, from $5, with no subscription.' },
-      { q: 'Which 3D software does it work with?', a: '3ds Max, Revit and SketchUp send the active view straight to the canvas through built-in connectors. ArchiCAD views can be imported as images, and the AI Agent can also drive AutoCAD.' },
-      { q: 'Which AI engines are inside?', a: 'For images: Nano Banana 2, Nano Banana Pro, FLUX 2 Pro, GPT Image 2.5, Seedream 5 Pro and Grok Imagine. For video: Veo 3.1, Kling, Seedance, MAGI-2 and Grok Imagine Video. For 3D: Tripo3D.' },
+      { q: 'Which 3D software does it work with?', a: '3ds Max, Revit and SketchUp send the active view straight to the canvas through built-in connectors. ArchiCAD views can be imported as images, and AutoCAD is listed on the Integrations page.' },
+      { q: 'Which AI engines are inside?', a: '16 image engines, including Nano Banana 2.1 and Pro, GPT Image 2.6, Seedream 5.5, FLUX 3 Image, FLUX Depth and Edges, Kling Image 4.0, Qwen Image 2.1 and Krea 2 Large. 11 video engines, including Veo 3.1, Kling 4.0, Seedance 2.5, MAGI-2, PixVerse v6 and Grok Imagine 1.5. And 4 upscalers, up to 8K. Prices for each are on the Docs page.' },
       { q: 'Do I know the cost before I run something?', a: 'Yes. The app shows the credit cost of a run before you start it, so there are no surprises.' },
       { q: 'Does it change my design?', a: 'Mood presets and edits are written to keep the architecture and change what is around it — light, weather, season, materials or camera. You compare every result against the source.' },
       { q: 'Which operating systems are supported?', a: 'Windows 10 and 11. An internet connection is needed when you generate.' },
@@ -21,8 +21,8 @@ const copy = {
     body: 'أجوبة قصيرة على اللي يسأله المعماري قبل التثبيت.',
     items: [
       { q: 'هل البرنامج مجاني؟', a: 'التحميل والاستخدام مجاني. تدفع فقط على اللي تولّده بالكريدت: 10 كريدت لكل دولار، يبدأ من $5، بدون اشتراك.' },
-      { q: 'مع أي برامج ثري دي يشتغل؟', a: '3ds Max و Revit و SketchUp ترسل المنظر الحالي مباشرة إلى الكانفس عبر موصلات مدمجة. لقطات ArchiCAD تُستورد كصور، والمساعد الذكي يقدر يشغّل AutoCAD أيضاً.' },
-      { q: 'شنو المحركات الموجودة؟', a: 'للصور: Nano Banana 2 و Nano Banana Pro و FLUX 2 Pro و GPT Image 2.5 و Seedream 5 Pro و Grok Imagine. للفيديو: Veo 3.1 و Kling و Seedance و MAGI-2 و Grok Imagine Video. وللثري دي: Tripo3D.' },
+      { q: 'مع أي برامج ثري دي يشتغل؟', a: '3ds Max و Revit و SketchUp ترسل المنظر الحالي مباشرة إلى الكانفس عبر موصلات مدمجة. لقطات ArchiCAD تُستورد كصور، و AutoCAD موجود بصفحة الإضافات.' },
+      { q: 'شنو المحركات الموجودة؟', a: '16 محرك صور، منها Nano Banana 2.1 و Pro و GPT Image 2.6 و Seedream 5.5 و FLUX 3 Image و FLUX Depth و Edges و Kling Image 4.0 و Qwen Image 2.1 و Krea 2 Large. و11 محرك فيديو، منها Veo 3.1 و Kling 4.0 و Seedance 2.5 و MAGI-2 و PixVerse v6 و Grok Imagine 1.5. و4 أدوات تكبير حتى 8K. أسعار كل واحد بصفحة الدليل.' },
       { q: 'أعرف الكلفة قبل التشغيل؟', a: 'نعم. البرنامج يعرض كلفة الكريدت قبل ما تبدأ، فما أكو مفاجآت.' },
       { q: 'هل يغيّر تصميمي؟', a: 'الأجواء الجاهزة والتعديلات مكتوبة حتى تحافظ على العمارة وتغيّر اللي حولها — الضوء والطقس والموسم والمواد والكاميرا. وتقارن كل نتيجة بالأصل.' },
       { q: 'على أي نظام يشتغل؟', a: 'ويندوز 10 و 11. تحتاج إنترنت وقت التوليد.' },
