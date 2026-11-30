@@ -2,14 +2,14 @@ import { Guides, Reveal, RollingNumber, useCopy } from './ui';
 
 const numbersCopy = {
   en: [
-    { value: '6', label: 'Image engines', note: 'Nano Banana, FLUX, GPT Image, Seedream, Grok' },
-    { value: '5', label: 'Video engines', note: 'Veo 3.1, Kling, Seedance, MAGI-2, Grok' },
+    { value: '16', label: 'Image engines', note: 'Nano Banana, GPT Image, Seedream, FLUX, Kling, Qwen, Krea' },
+    { value: '11', label: 'Video engines', note: 'Veo 3.1, Kling, Seedance, MAGI-2, PixVerse, Grok' },
     { value: '10', label: 'Credits per dollar', note: 'Plus up to 25% bonus on larger top-ups' },
     { value: '$5', label: 'Smallest top-up', note: 'No subscription, no monthly fee' },
   ],
   ar: [
-    { value: '6', label: 'محركات صور', note: 'Nano Banana و FLUX و GPT Image و Seedream و Grok' },
-    { value: '5', label: 'محركات فيديو', note: 'Veo 3.1 و Kling و Seedance و MAGI-2 و Grok' },
+    { value: '16', label: 'محرك صور', note: 'Nano Banana و GPT Image و Seedream و FLUX و Kling و Qwen و Krea' },
+    { value: '11', label: 'محرك فيديو', note: 'Veo 3.1 و Kling و Seedance و MAGI-2 و PixVerse و Grok' },
     { value: '10', label: 'كريدت لكل دولار', note: 'وهدية تصل إلى 25% على المبالغ الأكبر' },
     { value: '$5', label: 'أقل شحن', note: 'بدون اشتراك وبدون رسوم شهرية' },
   ],

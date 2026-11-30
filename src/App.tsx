@@ -9,7 +9,7 @@ import { HomePage } from './site/HomePage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer, StickyCta } from './site/Footer';
 import { PrivacyPage, TermsPage, DisclaimerPage } from './site/Legal';
-import { Documentation } from './components/Documentation';
+import { DocsPage } from './site/Docs';
 import { Changelog } from './components/Changelog';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { PageTransition } from './components/PageTransition';
@@ -49,7 +49,7 @@ function App() {
             } />
             <Route path="/docs" element={
               <PageTransition>
-                <Documentation />
+                <DocsPage />
               </PageTransition>
             } />
             <Route path="/changelog" element={

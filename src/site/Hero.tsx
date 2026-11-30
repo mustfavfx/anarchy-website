@@ -9,26 +9,26 @@ import { VaultField } from './VaultField';
 const copy = {
   en: {
     year: '2026 ©',
-    meta: ['01.  Image generation', '02.  Video from stills', '03.  3D & massing'],
+    meta: ['01.  Image generation', '02.  Video from stills', '03.  Upscale to 8K'],
     platform: 'Windows 10 / 11',
     script: 'every mood, rendered.',
-    body: 'An AI workstation for architects. Bring a view from your 3D software, branch it on a canvas, and get finished renders, short clips and 3D studies from the leading engines.',
+    body: 'An AI workstation for architects. Bring a view from your 3D software, branch it on a canvas, and get finished renders, short clips and 8K finals from the leading engines.',
     cta: 'Download for Windows',
     engines: 'image engines',
-    enginesNote: 'plus video and 3D',
+    enginesNote: 'plus 11 video engines',
     stay: 'Stay',
     connected: 'connected',
     worksWith: 'Sends views from',
   },
   ar: {
     year: '2026 ©',
-    meta: ['01.  توليد الصور', '02.  فيديو من الصور', '03.  ثري دي وكتل'],
+    meta: ['01.  توليد الصور', '02.  فيديو من الصور', '03.  تكبير حتى 8K'],
     platform: 'ويندوز 10 / 11',
     script: 'كل الأجواء',
-    body: 'محطة عمل بالذكاء الاصطناعي للمعماريين. أحضر لقطة من برنامجك ثلاثي الأبعاد، فرّعها على الكانفس، واحصل على رندرات جاهزة ومقاطع قصيرة ودراسات ثري دي من أقوى المحركات.',
+    body: 'محطة عمل بالذكاء الاصطناعي للمعماريين. أحضر لقطة من برنامجك ثلاثي الأبعاد، فرّعها على الكانفس، واحصل على رندرات جاهزة ومقاطع قصيرة ونتائج بدقة 8K من أقوى المحركات.',
     cta: 'تحميل لويندوز',
-    engines: 'محركات صور',
-    enginesNote: 'مع الفيديو والثري دي',
+    engines: 'محرك صور',
+    enginesNote: 'و11 محرك فيديو',
     stay: 'ابقَ',
     connected: 'على تواصل',
     worksWith: 'يستقبل اللقطات من',
@@ -162,11 +162,11 @@ export function Hero() {
                   </span>
                 ))}
                 <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#0b0b0c] bg-[#e63030] text-[11px] font-bold">
-                  +2
+                  +12
                 </span>
               </div>
               <span className="text-[11px] font-bold uppercase leading-tight tracking-[0.04em]">
-                <span className="text-[#e63030]">6</span> {c.engines}
+                <span className="text-[#e63030]">16</span> {c.engines}
                 <span className="block text-white/45">{c.enginesNote}</span>
               </span>
             </div>
