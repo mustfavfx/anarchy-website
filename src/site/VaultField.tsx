@@ -22,10 +22,15 @@ export function VaultField({ className = '' }: { readonly className?: string }) 
     let visible = true;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-    const ARCHES = 26;
-    const DOTS = 150;
+    // Phones and low-core devices get a lighter field: fewer dots, 1x pixels, ~30 fps.
+    const lite = window.matchMedia('(max-width: 767px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+    const ARCHES = lite ? 14 : 26;
+    const DOTS = lite ? 70 : 150;
     const LEGS = 0.9;
-    const RAILS = [0.1, 0.26, 0.38, 0.5, 0.62, 0.74, 0.9];
+    const RAILS = lite ? [0.1, 0.38, 0.62, 0.9] : [0.1, 0.26, 0.38, 0.5, 0.62, 0.74, 0.9];
+    const RAIL_STEPS = lite ? 40 : 90;
+    const FRAME_MS = lite ? 32 : 0;
+    let lastFrame = 0;
     /** A point on the arch outline: left leg, rounded vault, right leg. u in [0, 1]. */
     const archPoint = (u: number): [number, number] => {
       if (u < 0.2) return [-1, LEGS * (1 - u / 0.2)];
@@ -33,7 +38,7 @@ export function VaultField({ className = '' }: { readonly className?: string }) 
       const a = Math.PI * (1 - (u - 0.2) / 0.6);
       return [Math.cos(a), -Math.sin(a) * 1.12];
     };
-    const dust = Array.from({ length: 140 }, () => ({
+    const dust = Array.from({ length: lite ? 50 : 140 }, () => ({
       x: Math.random(),
       y: Math.random(),
       z: Math.random(),
@@ -42,7 +47,7 @@ export function VaultField({ className = '' }: { readonly className?: string }) 
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = lite ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width;
       h = rect.height;
       canvas.width = Math.round(w * dpr);
@@ -56,6 +61,7 @@ export function VaultField({ className = '' }: { readonly className?: string }) 
       pointer.y += (pointer.ty - pointer.y) * 0.04;
 
       ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#ffffff';
       const narrow = w < 768;
       const cx = w * (narrow ? 0.5 : 0.64) + pointer.x * 40;
       const cy = h * 0.5 + pointer.y * 26;
@@ -77,34 +83,36 @@ export function VaultField({ className = '' }: { readonly className?: string }) 
           const px = cx + (ax + twist * ay) * s;
           const py = cy + ay * s;
           if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
-          const shimmer = 0.6 + 0.4 * Math.sin(t * 1.6 + i * 0.22 + k);
+          const shimmer = lite ? 0.8 : 0.6 + 0.4 * Math.sin(t * 1.6 + i * 0.22 + k);
           const size = Math.max(1, 2.2 - depth * 0.5);
-          ctx.fillStyle = `rgba(255,255,255,${alpha * shimmer * 0.85})`;
+          ctx.globalAlpha = alpha * shimmer * 0.85;
           ctx.fillRect(px, py, size, size);
         }
 
         // floor line between the legs
         if (k % 2 === 0) {
-          ctx.fillStyle = `rgba(230,48,48,${alpha * 0.75})`;
+          ctx.fillStyle = '#e63030';
+          ctx.globalAlpha = alpha * 0.75;
           for (let i = 0; i <= 40; i++) {
             const x = -1 + (i / 40) * 2;
             ctx.fillRect(cx + x * s, cy + LEGS * s, 1.4, 1.4);
           }
+          ctx.fillStyle = '#ffffff';
         }
       }
 
       // rails running down the corridor, through the same points of every arch
       for (let r = 0; r < RAILS.length; r++) {
         const [ax, ay] = archPoint(RAILS[r]);
-        for (let j = 0; j < 90; j++) {
-          const z = 1 - ((j / 90 + t * 0.028) % 1);
+        for (let j = 0; j < RAIL_STEPS; j++) {
+          const z = 1 - ((j / RAIL_STEPS + t * 0.028) % 1);
           const depth = 0.06 + z * 2.4;
           const s = unit / (depth * 2.2);
           const a = Math.max(0, Math.min((1 - z) * 3.2, (z - 0.02) * 9, 1));
           const px = cx + ax * s;
           const py = cy + ay * s;
           if (a < 0.02 || px < 0 || px > w || py < 0 || py > h) continue;
-          ctx.fillStyle = `rgba(255,255,255,${a * 0.35})`;
+          ctx.globalAlpha = a * 0.35;
           ctx.fillRect(px, py, 1, 1);
         }
       }
@@ -116,15 +124,18 @@ export function VaultField({ className = '' }: { readonly className?: string }) 
         const px = cx + (p.x - 0.5) * w * 0.5 * s;
         const py = cy + (p.y - 0.5) * h * 0.5 * s;
         if (px < 0 || px > w || py < 0 || py > h) continue;
-        const a = Math.min(1, (1 - p.z) * 1.4) * 0.5;
-        ctx.fillStyle = `rgba(255,255,255,${a})`;
+        ctx.globalAlpha = Math.min(1, (1 - p.z) * 1.4) * 0.5;
         const size = Math.min(3, 0.6 + s * 0.25);
         ctx.fillRect(px, py, size, size);
       }
+      ctx.globalAlpha = 1;
     };
 
     const loop = (time: number) => {
-      if (visible) draw(time);
+      if (visible && time - lastFrame >= FRAME_MS) {
+        lastFrame = time;
+        draw(time);
+      }
       raf = requestAnimationFrame(loop);
     };
 

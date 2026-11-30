@@ -102,5 +102,9 @@ export default {
       },
     },
   },
+  future: {
+    // Hover styles only on devices that can hover, so a tap on a phone does not leave them stuck.
+    hoverOnlyWhenSupported: true,
+  },
   plugins: [],
 }

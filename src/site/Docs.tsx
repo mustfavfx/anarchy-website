@@ -281,14 +281,14 @@ export function DocsPage() {
             <p className="mt-5 text-[15px] leading-relaxed text-black/60">{c.helpBody}</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-10 gap-y-4 md:col-span-3 md:ps-8">
-            <a href={`mailto:${LINKS.email}`} className="text-[22px] font-bold tracking-[-0.02em] hover:text-[#e63030]" dir="ltr">
+            <a href={`mailto:${LINKS.email}`} className="flex min-h-[40px] items-center text-[22px] font-bold tracking-[-0.02em] hover:text-[#e63030]" dir="ltr">
               {LINKS.email}
             </a>
             {[
               { label: 'Instagram', href: LINKS.instagram },
               { label: 'Telegram', href: LINKS.telegram },
             ].map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="roll-host flex items-center gap-1 text-[13px] font-bold uppercase tracking-[0.04em]">
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="roll-host flex min-h-[40px] items-center gap-1 text-[13px] font-bold uppercase tracking-[0.04em]">
                 <Roll>{l.label}</Roll>
                 <ArrowUpRight size={13} />
               </a>
