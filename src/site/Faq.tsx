@@ -1,0 +1,91 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { Plus } from 'lucide-react';
+import { useState } from 'react';
+import { EASE, Eyebrow, Guides, SplitTitle, useCopy } from './ui';
+
+const copy = {
+  en: {
+    title: 'Questions',
+    body: 'Short answers to what architects ask before they install.',
+    items: [
+      { q: 'Is the app free?', a: 'Downloading and using the app is free. You pay only for what you generate, with credits: 10 credits per dollar, from $5, with no subscription.' },
+      { q: 'Which 3D software does it work with?', a: '3ds Max, Revit and SketchUp send the active view straight to the canvas through built-in connectors. ArchiCAD views can be imported as images, and the AI Agent can also drive AutoCAD.' },
+      { q: 'Which AI engines are inside?', a: 'For images: Nano Banana 2, Nano Banana Pro, FLUX 2 Pro, GPT Image 2.5, Seedream 5 Pro and Grok Imagine. For video: Veo 3.1, Kling, Seedance, MAGI-2 and Grok Imagine Video. For 3D: Tripo3D.' },
+      { q: 'Do I know the cost before I run something?', a: 'Yes. The app shows the credit cost of a run before you start it, so there are no surprises.' },
+      { q: 'Does it change my design?', a: 'Mood presets and edits are written to keep the architecture and change what is around it — light, weather, season, materials or camera. You compare every result against the source.' },
+      { q: 'Which operating systems are supported?', a: 'Windows 10 and 11. An internet connection is needed when you generate.' },
+    ],
+  },
+  ar: {
+    title: 'أسئلة',
+    body: 'أجوبة قصيرة على اللي يسأله المعماري قبل التثبيت.',
+    items: [
+      { q: 'هل البرنامج مجاني؟', a: 'التحميل والاستخدام مجاني. تدفع فقط على اللي تولّده بالكريدت: 10 كريدت لكل دولار، يبدأ من $5، بدون اشتراك.' },
+      { q: 'مع أي برامج ثري دي يشتغل؟', a: '3ds Max و Revit و SketchUp ترسل المنظر الحالي مباشرة إلى الكانفس عبر موصلات مدمجة. لقطات ArchiCAD تُستورد كصور، والمساعد الذكي يقدر يشغّل AutoCAD أيضاً.' },
+      { q: 'شنو المحركات الموجودة؟', a: 'للصور: Nano Banana 2 و Nano Banana Pro و FLUX 2 Pro و GPT Image 2.5 و Seedream 5 Pro و Grok Imagine. للفيديو: Veo 3.1 و Kling و Seedance و MAGI-2 و Grok Imagine Video. وللثري دي: Tripo3D.' },
+      { q: 'أعرف الكلفة قبل التشغيل؟', a: 'نعم. البرنامج يعرض كلفة الكريدت قبل ما تبدأ، فما أكو مفاجآت.' },
+      { q: 'هل يغيّر تصميمي؟', a: 'الأجواء الجاهزة والتعديلات مكتوبة حتى تحافظ على العمارة وتغيّر اللي حولها — الضوء والطقس والموسم والمواد والكاميرا. وتقارن كل نتيجة بالأصل.' },
+      { q: 'على أي نظام يشتغل؟', a: 'ويندوز 10 و 11. تحتاج إنترنت وقت التوليد.' },
+    ],
+  },
+};
+
+export function Faq() {
+  const c = useCopy(copy);
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section id="faq" className="relative bg-white py-24 md:py-32">
+      <Guides />
+      <div className="frame relative z-10 grid gap-10 md:grid-cols-4">
+        <div className="md:pe-8">
+          <div className="md:sticky md:top-24">
+            <Eyebrow en="FAQ" ar="الأسئلة" />
+            <SplitTitle text={c.title} className="mt-8 text-[52px] font-bold leading-[0.92] tracking-[-0.05em] md:text-[56px] xl:text-[72px]" />
+            <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-black/60">{c.body}</p>
+          </div>
+        </div>
+        <ol className="border-t border-black/10 md:col-span-3 md:ms-8">
+          {c.items.map((item, i) => {
+            const on = open === i;
+            return (
+              <li key={item.q} className="border-b border-black/10">
+                <button
+                  onClick={() => setOpen(on ? null : i)}
+                  aria-expanded={on}
+                  className="group flex w-full items-center gap-6 py-7 text-start"
+                >
+                  <span className="w-10 flex-none text-[11px] font-bold text-black/35" dir="ltr">
+                    {String(i + 1).padStart(2, '0')}.
+                  </span>
+                  <span className="flex-1 text-[20px] font-bold tracking-[-0.02em] transition-colors group-hover:text-[#e63030] md:text-[26px]">
+                    {item.q}
+                  </span>
+                  <span
+                    className={`grid h-10 w-10 flex-none place-items-center rounded-full border transition-all duration-500 ${
+                      on ? 'rotate-45 border-[#e63030] bg-[#e63030] text-white' : 'border-black/15 group-hover:border-black'
+                    }`}
+                  >
+                    <Plus size={16} />
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {on && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.5, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-2xl pb-8 ps-16 text-[15px] leading-relaxed text-black/60">{item.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}

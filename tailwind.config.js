@@ -18,6 +18,9 @@ export default {
         'tajawal': ['Tajawal', 'sans-serif'],
         'arabic': ['IBM Plex Sans Arabic', 'Tajawal', 'sans-serif'],
         'display': ['"Instrument Serif"', 'Georgia', 'serif'],
+        'dm': ['"DM Sans"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        'script': ['"Mrs Saint Delafield"', 'cursive'],
+        'ruqaa': ['"Aref Ruqaa"', 'serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
