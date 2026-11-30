@@ -2,265 +2,334 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Authenticating with Anarchy AI...</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Signing in — Anarchy AI</title>
+  <link rel="icon" href="/logo.png">
   <style>
     :root {
-      --bg-dark: #0a0b10;
-      --card-bg: rgba(20, 21, 33, 0.6);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-primary: #ffffff;
-      --text-secondary: #94a3b8;
-      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-      --glow-color: rgba(99, 102, 241, 0.15);
+      --bg: #0a0a0b;
+      --surface: #121214;
+      --surface-2: #161618;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.1);
+      --accent: #e11d48;
+      --accent-hover: #fb7185;
+      --text: #ffffff;
+      --text-2: #9ca3af;
+      --muted: #4b5563;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-primary);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
       display: flex;
-      justify-content: center;
-      align-items: center;
+      flex-direction: column;
       min-height: 100vh;
-      overflow: hidden;
-      position: relative;
+      min-height: 100svh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Ambient background glow */
+    /* faint dot grid, like the app's node canvas */
     body::before {
       content: '';
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 0;
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .container {
+    header, footer {
       position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 480px;
-      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px max(20px, env(safe-area-inset-right)) 18px max(20px, env(safe-area-inset-left));
     }
 
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .logo-container {
-      margin-bottom: 30px;
+    .brand {
       display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand img { width: 26px; height: 26px; display: block; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    main {
       position: relative;
-    }
-
-    .logo-glow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 80px;
-      height: 80px;
-      background: var(--accent-gradient);
-      filter: blur(20px);
-      opacity: 0.6;
-      border-radius: 50%;
-      z-index: -1;
-      animation: pulse 3s infinite alternate;
-    }
-
-    @keyframes pulse {
-      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.4; }
-      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
-    }
-
-    .logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      background: #1e1e2f;
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      font-weight: 800;
-      font-family: 'Outfit', sans-serif;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-      background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
-      color: #fff;
+      padding: 12px 20px 32px;
     }
+
+    .panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      animation: rise 0.7s var(--ease) both;
+    }
+
+    .panel-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; transition: background 0.3s; }
+    .state-working .dot { background: var(--accent); animation: blink 1.2s ease-in-out infinite; }
+    .state-done .dot { background: #22c55e; }
+    .state-failed .dot { background: var(--accent); }
+
+    .panel-body { padding: 32px 28px 28px; }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+    }
+    .icon svg { width: 22px; height: 22px; }
+    .icon > * { display: none; }
+
+    .state-working .spinner {
+      display: block;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+    }
+    .state-done .icon { background: rgba(225, 29, 72, 0.12); border: 1px solid rgba(225, 29, 72, 0.35); }
+    .state-done .check { display: block; color: var(--accent); }
+    .state-failed .icon { background: var(--surface-2); border: 1px solid var(--border-strong); }
+    .state-failed .alert { display: block; color: var(--accent-hover); }
 
     h1 {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
       font-size: 24px;
-      line-height: 1.3;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
     }
 
-    .status-text {
-      color: var(--text-secondary);
-      font-size: 15px;
+    .lead {
+      margin-top: 10px;
+      font-size: 14.5px;
       line-height: 1.6;
-      margin-bottom: 30px;
+      color: var(--text-2);
     }
 
-    .loader {
-      display: inline-block;
-      width: 48px;
-      height: 48px;
-      border: 3px solid rgba(255, 255, 255, 0.05);
-      border-radius: 50%;
-      border-top-color: #6366f1;
-      animation: spin 1s ease-in-out infinite;
-      margin-bottom: 20px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .actions { margin-top: 26px; display: grid; gap: 10px; }
 
     .btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      padding: 14px 28px;
-      background: var(--accent-gradient);
-      color: white;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
       font-weight: 600;
-      font-size: 15px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-      margin-top: 10px;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeInUp 0.5s 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-mark { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; flex: none; }
+    .btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border-strong); }
+    @media (hover: hover) {
+      .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .btn-ghost:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+
+    .reveal { opacity: 0; transform: translateY(6px); }
+    .shown { animation: rise 0.45s var(--ease) forwards; }
+
+    .note {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
     }
 
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    [hidden] { display: none !important; }
+
+    footer { font-size: 12px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; min-height: 40px; min-width: 44px; display: inline-flex; align-items: center; justify-content: flex-end; }
+    @media (hover: hover) { footer a:hover { color: var(--text-2); } }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes blink { 50% { opacity: 0.35; } }
+
+    @media (max-width: 420px) {
+      .panel-body { padding: 26px 20px 22px; }
+      h1 { font-size: 22px; }
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .footer {
-      margin-top: 30px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.3);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="https://anarchy.lat/">
+      <img src="/logo.png" alt="" width="26" height="26">
+      <span>Anarchy AI</span>
+    </a>
+    <span class="tag">Sign in</span>
+  </header>
 
-  <div class="container">
-    <div class="card">
-      <div class="logo-container">
-        <div class="logo-glow"></div>
-        <div class="logo">A</div>
+  <main>
+    <section id="panel" class="panel state-working" aria-live="polite">
+      <div class="panel-bar">
+        <span class="dot"></span>
+        <span id="bar-text">Connecting to the desktop app</span>
       </div>
 
-      <div id="loader-icon" class="loader"></div>
-      
-      <h1 id="title">Signing in...</h1>
-      <p id="status" class="status-text">Connecting securely with your Anarchy AI desktop app.</p>
+      <div class="panel-body">
+        <div class="icon" aria-hidden="true">
+          <span class="spinner"></span>
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg class="alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.5h.01"/></svg>
+        </div>
 
-      <a id="action-btn" class="btn" href="#">Open Anarchy AI</a>
+        <h1 id="title">Signing you in…</h1>
+        <p id="status" class="lead">Handing your sign-in to the Anarchy AI desktop app.</p>
 
-      <div class="footer">
-        Anarchy AI Architectural Visualizer
+        <div id="actions" class="actions reveal">
+          <a id="action-btn" class="btn btn-primary" href="#">
+            <img class="btn-mark" src="/logo.png" alt="" width="16" height="16">
+            <span>Open Anarchy AI</span>
+          </a>
+        </div>
+
+        <div id="retry" class="actions" hidden>
+          <a class="btn btn-ghost" href="https://anarchy.lat/">Go to anarchy.lat</a>
+        </div>
+
+        <p id="note" class="note">If your browser asks to open Anarchy AI, choose Open.</p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Anarchy AI</span>
+    <a href="https://anarchy.lat/docs">Help</a>
+  </footer>
 
   <script>
-    function parseHashAndRedirect() {
-      // Get hash parameters from URL
-      const hash = window.location.hash;
-      const search = window.location.search;
-      
-      // If there's no auth info in URL, check if we have it in search (for some callback styles)
-      if (!hash && !search) {
-        document.getElementById('loader-icon').style.display = 'none';
-        document.getElementById('title').textContent = 'Authentication Failed';
-        document.getElementById('status').textContent = 'No authentication details were found in the redirect URL.';
+    (function () {
+      var hash = window.location.hash;
+      var search = window.location.search;
+
+      function params(str) {
+        try { return new URLSearchParams(str.replace(/^[#?]/, '')); } catch (e) { return new URLSearchParams(); }
+      }
+      var h = params(hash);
+      var s = params(search);
+      function has(name) { return h.has(name) || s.has(name); }
+
+      // Supabase returns the session in the hash (#access_token=...) or a code in the query (?code=...)
+      var payload = hash || search;
+      var hasError = has('error') || has('error_code') || has('error_description');
+      var hasAuth = has('access_token') || has('code');
+
+      // Deep link the desktop app registers as anarchy-ai://, kept in memory for the button
+      var deepLinkUrl = 'anarchy-ai://auth-callback' + payload;
+
+      // Take the tokens out of the address bar and history
+      if (hash || search) {
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      }
+
+      var panel = document.getElementById('panel');
+      var title = document.getElementById('title');
+      var status = document.getElementById('status');
+      var barText = document.getElementById('bar-text');
+      var actions = document.getElementById('actions');
+      var note = document.getElementById('note');
+
+      function setState(name) {
+        panel.className = 'panel state-' + name;
+      }
+
+      if (hasError || !hasAuth) {
+        setState('failed');
+        document.title = "Sign-in didn't finish — Anarchy AI";
+        barText.textContent = 'Sign-in stopped';
+        title.textContent = "Sign-in didn't finish";
+        status.textContent = 'Return to the Anarchy AI app and try signing in again.';
+        actions.hidden = true;
+        document.getElementById('retry').hidden = false;
+        note.textContent = 'If this keeps happening, write to anarchy.lat@gmail.com.';
         return;
       }
 
-      // Supabase OAuth passes data in the URL hash fragment
-      // Example: #access_token=...&refresh_token=...
-      const payload = hash || search;
+      // Manual button, in case the automatic hand-off is blocked
+      document.getElementById('action-btn').href = deepLinkUrl;
 
-      // Construct deep link protocol redirect
-      // Protocol is registry associated as anarchy-ai://
-      const deepLinkUrl = `anarchy-ai://auth-callback${payload}`;
-
-      // Set manual button target just in case auto-redirect fails
-      const actionBtn = document.getElementById('action-btn');
-      actionBtn.href = deepLinkUrl;
-
-      // Auto redirect
-      setTimeout(() => {
+      setTimeout(function () {
         window.location.href = deepLinkUrl;
-        
-        // Update UI
-        document.getElementById('title').textContent = 'Authentication Complete';
-        document.getElementById('status').innerHTML = 'You can safely close this browser tab now.<br><br>If the application did not open automatically, click the button below.';
-        document.getElementById('loader-icon').style.display = 'none';
-      }, 800);
-    }
 
-    // Run callback parser on page load
-    window.addEventListener('DOMContentLoaded', parseHashAndRedirect);
+        setState('done');
+        document.title = 'Signed in — Anarchy AI';
+        barText.textContent = 'Signed in';
+        title.textContent = 'Authentication Complete';
+        status.textContent = 'You can close this tab now. If the app did not open by itself, use the button below.';
+        actions.classList.add('shown');
+      }, 800);
+    })();
   </script>
 </body>
 </html>

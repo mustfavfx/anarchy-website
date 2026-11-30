@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anarchy-ai-v1';
+const CACHE_NAME = 'anarchy-ai-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -39,6 +39,9 @@ self.addEventListener('fetch', (event) => {
   
   // Skip API requests
   if (request.url.includes('/api/') || request.url.includes('supabase')) return;
+
+  // Never cache the sign-in hand-off page: its URL can carry auth codes
+  if (new URL(request.url).pathname.startsWith('/auth-callback')) return;
   
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
