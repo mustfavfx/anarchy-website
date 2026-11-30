@@ -10,7 +10,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer, StickyCta } from './site/Footer';
 import { PrivacyPage, TermsPage, DisclaimerPage } from './site/Legal';
 import { DocsPage } from './site/Docs';
-import { Changelog } from './components/Changelog';
+import { ChangelogPage } from './site/ChangelogPage';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { PageTransition } from './components/PageTransition';
 
@@ -54,7 +54,7 @@ function App() {
             } />
             <Route path="/changelog" element={
               <PageTransition>
-                <Changelog />
+                <ChangelogPage />
               </PageTransition>
             } />
             <Route path="/privacy" element={
