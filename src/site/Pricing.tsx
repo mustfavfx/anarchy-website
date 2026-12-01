@@ -67,7 +67,7 @@ const copy = {
   },
 };
 
-/** Same rule as the app's business checkout: personal total × 230/215, from $20, 100 MB of storage per dollar. */
+/** Same rule as the app's business checkout: personal total × 230/215, from $20, 100 MB of cloud space for company projects per dollar. */
 export function businessFor(usd: number) {
   return { total: Math.floor((creditsFor(usd).total * 230) / 215), storageGb: usd / 10 };
 }
@@ -81,12 +81,12 @@ const bizCopy = {
       'A company wallet, topped up by card',
       'Invite your team by email',
       'Give each member a budget: a fixed amount, an equal split, a weighted share or a target balance. Unused credit goes back to the wallet.',
-      'Company projects and storage, with usage per member',
+      'Company projects saved in the cloud for the whole team, with usage per member',
     ],
     from: 'From $20 · more credits per dollar',
     rows: 'Company top-up',
-    storage: 'storage',
-    note: 'Storage is included with each top-up and lasts 12 months. Set it up from the Business page in the app.',
+    storage: 'cloud space for company projects',
+    note: 'Each top-up adds cloud space where your company projects are saved, so the team opens the same files, plus downloads up to twice that size. The space lasts 12 months, then you have 30 more days to download your files. Set it up from the Business page in the app.',
     cta: 'Download & set up',
   },
   ar: {
@@ -97,12 +97,12 @@ const bizCopy = {
       'محفظة للشركة، تنشحن بالبطاقة',
       'ادعُ فريقك بالإيميل',
       'حدد ميزانية لكل عضو: مبلغ ثابت، أو تقسيم بالتساوي، أو حصة حسب الوزن، أو رصيد مستهدف. الكريدت اللي ما ينصرف يرجع للمحفظة.',
-      'مشاريع الشركة ومساحة التخزين، مع استهلاك كل عضو',
+      'مشاريع الشركة محفوظة بالسحابة لكل الفريق، مع استهلاك كل عضو',
     ],
     from: 'يبدأ من $20 · كريدت أكثر لكل دولار',
     rows: 'شحن الشركة',
-    storage: 'تخزين',
-    note: 'التخزين يجي ويا كل شحنة ويبقى 12 شهر. تفعّله من صفحة Business داخل البرنامج.',
+    storage: 'مساحة سحابية لمشاريع الشركة',
+    note: 'كل شحنة تضيف مساحة سحابية تنحفظ بيها مشاريع الشركة، حتى الفريق كله يفتح نفس الملفات، ويا تحميل لحد ضعف هالمساحة. المساحة تبقى 12 شهر، وبعدها عندك 30 يوم بعد حتى تنزّل ملفاتك. تفعّلها من صفحة Business داخل البرنامج.',
     cta: 'حمّل وفعّل',
   },
 };
