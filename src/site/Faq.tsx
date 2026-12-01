@@ -8,7 +8,7 @@ const copy = {
     title: 'Questions',
     body: 'Short answers to what architects ask before they install.',
     items: [
-      { q: 'Is there a plan for offices and teams?', a: 'Yes. A Business workspace gives your company one wallet, topped up from $20 with more credits per dollar. Invite your team by email, give each member a budget, and keep company projects and storage in one place.' },
+      { q: 'Is there a plan for offices and teams?', a: 'Yes. A Business workspace gives your company one wallet, topped up from $20 with more credits per dollar. Invite your team by email, give each member a budget, and keep company projects in shared cloud space.' },
       { q: 'Is the app free?', a: 'Downloading and using the app is free, and every new account gets 20 free credits to try it, valid for 7 days. After that you pay only for what you generate: 10 credits per dollar, from $5, with no subscription.' },
       { q: 'Which 3D software does it work with?', a: '3ds Max, Revit and SketchUp send the active view straight to the canvas through built-in connectors. ArchiCAD views can be imported as images, and AutoCAD is listed on the Integrations page.' },
       { q: 'Which AI engines are inside?', a: '16 image engines, including Nano Banana 2.1 and Pro, GPT Image 2.6, Seedream 5.5, FLUX 3 Image, FLUX Depth and Edges, Kling Image 4.0, Qwen Image 2.1 and Krea 2 Large. 11 video engines, including Veo 3.1, Kling 4.0, Seedance 2.5, MAGI-2, PixVerse v6 and Grok Imagine 1.5. And 4 upscalers, up to 8K. Prices for each are on the Docs page.' },
@@ -21,7 +21,7 @@ const copy = {
     title: 'أسئلة',
     body: 'أجوبة قصيرة على اللي يسأله المعماري قبل التثبيت.',
     items: [
-      { q: 'أكو خطة للمكاتب والفرق؟', a: 'إي. حساب Business يعطي شركتك محفظة وحدة، تنشحن من $20 وبكريدت أكثر لكل دولار. تدعو فريقك بالإيميل، وتحدد ميزانية لكل عضو، ومشاريع الشركة والتخزين تبقى بمكان واحد.' },
+      { q: 'أكو خطة للمكاتب والفرق؟', a: 'إي. حساب Business يعطي شركتك محفظة وحدة، تنشحن من $20 وبكريدت أكثر لكل دولار. تدعو فريقك بالإيميل، وتحدد ميزانية لكل عضو، ومشاريع الشركة تنحفظ بمساحة سحابية مشتركة.' },
       { q: 'هل البرنامج مجاني؟', a: 'التحميل والاستخدام مجاني، وكل حساب جديد ياخذ 20 كريدت مجاناً حتى يجرب، صالحة لمدة 7 أيام. بعدها تدفع فقط على اللي تولّده: 10 كريدت لكل دولار، يبدأ من $5، بدون اشتراك.' },
       { q: 'مع أي برامج ثري دي يشتغل؟', a: '3ds Max و Revit و SketchUp ترسل المنظر الحالي مباشرة إلى الكانفس عبر موصلات مدمجة. لقطات ArchiCAD تُستورد كصور، و AutoCAD موجود بصفحة الإضافات.' },
       { q: 'شنو المحركات الموجودة؟', a: '16 محرك صور، منها Nano Banana 2.1 و Pro و GPT Image 2.6 و Seedream 5.5 و FLUX 3 Image و FLUX Depth و Edges و Kling Image 4.0 و Qwen Image 2.1 و Krea 2 Large. و11 محرك فيديو، منها Veo 3.1 و Kling 4.0 و Seedance 2.5 و MAGI-2 و PixVerse v6 و Grok Imagine 1.5. و4 أدوات تكبير حتى 8K. أسعار كل واحد بصفحة الدليل.' },
