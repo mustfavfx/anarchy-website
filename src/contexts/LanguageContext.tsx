@@ -1,11 +1,10 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { translations, Translations } from '../translations';
 
+// Each page keeps its own EN/AR copy (see useCopy in src/site/ui.tsx); this context only holds the language.
 interface LanguageContextType {
   lang: 'en' | 'ar';
   toggleLang: () => void;
   setLang: (lang: 'en' | 'ar') => void;
-  t: Translations;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -21,10 +20,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setLangState(newLang);
   }, []);
 
-  const t = translations[lang];
-
   return (
-    <LanguageContext.Provider value={{ lang, toggleLang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, toggleLang, setLang }}>
       <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className={lang === 'ar' ? 'font-arabic' : ''}>
         {children}
       </div>
