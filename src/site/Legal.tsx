@@ -98,7 +98,7 @@ function LegalPage({ kind }: { readonly kind: Kind }) {
         <header className="grid gap-8 border-b border-black/10 pb-12 pt-20 md:grid-cols-4 md:pt-28">
           <div>
             <Eyebrow en="Legal" ar="قانوني" />
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.06em] text-black/45">{LAST_UPDATED[lang]}</p>
+            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.06em] text-black/45">{LAST_UPDATED[kind][lang]}</p>
           </div>
           <div className="md:col-span-3 md:ps-8">
             <Reveal>

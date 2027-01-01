@@ -43,7 +43,7 @@ const copy = {
     customLabel: 'You get',
     noHidden: 'No hidden fees',
     trialTitle: 'free credits to start',
-    trialBody: 'Every new account gets 20 credits to try the app, valid for 7 days. They work with every image engine and three of the video engines.',
+    trialBody: 'Get 20 credits to try the app, once per computer and valid for 7 days. They work with every image engine and three of the video engines.',
   },
   ar: {
     title: 'الكريدت',
@@ -63,7 +63,7 @@ const copy = {
     customLabel: 'تحصل على',
     noHidden: 'بدون رسوم مخفية',
     trialTitle: 'كريدت مجاني للبداية',
-    trialBody: 'كل حساب جديد ياخذ 20 كريدت حتى يجرب البرنامج، صالحة لمدة 7 أيام. تشتغل على كل محركات الصور وثلاث من محركات الفيديو.',
+    trialBody: 'تاخذ 20 كريدت حتى تجرب البرنامج، مرة وحدة لكل كمبيوتر وصالحة لمدة 7 أيام. تشتغل على كل محركات الصور وثلاث من محركات الفيديو.',
   },
 };
 

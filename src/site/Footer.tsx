@@ -9,7 +9,7 @@ const copy = {
   en: {
     kicker: 'Ready when you are',
     title: 'Start your first\nrender today.',
-    body: 'Free to download for Windows 10 and 11. New accounts start with 20 free credits.',
+    body: 'Free to download for Windows 10 and 11. Start with 20 free credits, once per computer.',
     download: 'Download for Windows',
     reqTitle: 'System',
     req: ['Windows 10 / 11, 64-bit', '8 GB RAM, 16 GB recommended', 'Internet for generation'],
@@ -35,7 +35,7 @@ const copy = {
   ar: {
     kicker: 'جاهزين متى ما تريد',
     title: 'ابدأ أول رندر\nإلك اليوم.',
-    body: 'تحميل مجاني لويندوز 10 و 11. كل حساب جديد يبدأ بـ 20 كريدت مجاناً.',
+    body: 'تحميل مجاني لويندوز 10 و 11. ابدأ بـ 20 كريدت مجاناً، مرة وحدة لكل كمبيوتر.',
     download: 'تحميل لويندوز',
     reqTitle: 'المتطلبات',
     req: ['ويندوز 10 / 11، 64 بت', '8 جيجا رام، ويفضّل 16', 'إنترنت وقت التوليد'],
