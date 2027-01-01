@@ -23,9 +23,12 @@ export type LegalDoc = {
 
 type Lang = 'en' | 'ar';
 
-export const LAST_UPDATED: Record<Lang, string> = {
-  en: 'Last updated: June 12, 2026',
-  ar: 'آخر تحديث: 12 حزيران 2026',
+const JUNE_2026: Record<Lang, string> = { en: 'Last updated: June 12, 2026', ar: 'آخر تحديث: 12 حزيران 2026' };
+
+export const LAST_UPDATED: Record<'privacy' | 'terms' | 'disclaimer', Record<Lang, string>> = {
+  privacy: { en: 'Last updated: January 1, 2027', ar: 'آخر تحديث: 1 كانون الثاني 2027' },
+  terms: JUNE_2026,
+  disclaimer: JUNE_2026,
 };
 
 export const privacy: Record<Lang, LegalDoc> = {
@@ -42,6 +45,7 @@ export const privacy: Record<Lang, LegalDoc> = {
         list: ['Application settings and preferences', 'Project files, workflows, and canvas data', 'Generated images and assets', 'History of actions and generations', 'Library items and saved resources'],
         after: [
           'Account information — when applicable, we may collect: email address; authentication credentials; account status and usage records; subscription or access entitlements.',
+          'Free trial check — to give the free credits once per person, we keep a one-way fingerprint (hash) of your computer and of your email address. We do not receive your computer’s serial numbers. These fingerprints are kept after an account is deleted, so the free credits are not given twice.',
           'Processing data — to deliver core functionality, certain inputs may be processed through secure systems: text prompts; uploaded reference images; model parameters and generation settings. This processing is strictly required to execute user-requested features.',
         ],
       },
@@ -94,6 +98,7 @@ export const privacy: Record<Lang, LegalDoc> = {
         list: ['إعدادات البرنامج وتفضيلاته', 'ملفات المشاريع وسير العمل وبيانات الكانفس', 'الصور والأصول المولّدة', 'سجل الإجراءات وعمليات التوليد', 'عناصر المكتبة والموارد المحفوظة'],
         after: [
           'معلومات الحساب — عند الحاجة، قد نجمع: البريد الإلكتروني؛ بيانات تسجيل الدخول؛ حالة الحساب وسجلات الاستخدام؛ صلاحيات الاشتراك أو الوصول.',
+          'التحقق من التجربة المجانية — حتى يُمنح الكريدت المجاني مرة واحدة لكل شخص، نحفظ بصمة مشفّرة باتجاه واحد (hash) لجهازك ولبريدك الإلكتروني. لا تصلنا الأرقام التسلسلية لجهازك. وتبقى هذه البصمات محفوظة بعد حذف الحساب حتى لا يُمنح الكريدت المجاني مرتين.',
           'بيانات المعالجة — لتقديم الوظائف الأساسية، قد تُعالَج بعض المدخلات عبر أنظمة آمنة: الأوصاف النصية؛ الصور المرجعية المرفوعة؛ إعدادات النماذج والتوليد. وهذه المعالجة ضرورية فقط لتنفيذ الميزات التي يطلبها المستخدم.',
         ],
       },
